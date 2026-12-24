@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: #ffffff; border: 2px solid #000000; }
+::-webkit-scrollbar-thumb:hover { background: #e5e5e5; }
+a:focus-visible, button:focus-visible { outline: 3px solid #EF5B25; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }

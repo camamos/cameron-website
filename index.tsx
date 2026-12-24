@@ -1,15 +1,14 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
+import './styles.css';
 
-const rootElement = document.getElementById('root');
-if (!rootElement) {
-  throw new Error("Could not find root element to mount to");
-}
+// Links from before the site had real pages.
+const moved: Record<string, string> = { '#contact': '/contact', '#standup': '/videos' };
+const forward = () => { const to = location.pathname === '/' && moved[location.hash]; if (to) location.replace(to); };
+forward();
+addEventListener('hashchange', forward);
 
-const root = ReactDOM.createRoot(rootElement);
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const root = document.getElementById('root')!;
+const app = <React.StrictMode><App path={root.dataset.page || location.pathname} /></React.StrictMode>;
+root.firstElementChild ? hydrateRoot(root, app) : createRoot(root).render(app);
