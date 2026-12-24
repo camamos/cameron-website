@@ -1,20 +1,11 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# cameronamos.com
 
-# Run and deploy your AI Studio app
+The official site of comedian Cam Amos. Saving to `main` publishes it through Vercel.
 
-This contains everything you need to run your app locally.
+**To change words, videos, show dates or the booking email, edit `content.ts`.** Past shows drop off by themselves.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1Aw6JxwfuEjmIc2jmRrb85--w7fWhvq5O
+- `App.tsx` and `components/`: the pages
+- `seo.ts`: page titles, descriptions and the data Google reads
+- `scripts/prerender.mjs`: writes each page as finished HTML during the build
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Run it locally with `npm install` and `npm run dev`. Never put API keys in this project: everything here ends up public.
